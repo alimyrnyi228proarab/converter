@@ -1,0 +1,413 @@
+:root {
+  --bg-gradient-top: #EAEAF6;
+  --bg-page: #F6F7FB;
+  --primary-navy: #1F2261;
+  --accent-indigo: #26278D;
+  --text-muted: #808080;
+  --text-label: #989898;
+  --text-dark: #3C3C3C;
+  --input-bg: #EFEFEF;
+  --divider-color: #E7E7EE;
+  --card-bg: #FFFFFF;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #E5E7EB;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+/* Основной контейнер */
+.app-screen {
+  width: 100%;
+  max-width: 560px;
+  min-height: 760px;
+  background: linear-gradient(180deg, #E8E9F8 0%, #F6F7FB 38%, #F6F7FB 100%);
+  border-radius: 32px;
+  box-shadow: 0 20px 50px rgba(31, 34, 97, 0.12);
+  padding: 28px 32px 38px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Верхняя панель курсов к сому (USD, EUR + еще 5 валют) */
+.top-rates-bar {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(38, 39, 141, 0.08);
+  border-radius: 18px;
+  padding: 12px 14px;
+  margin-bottom: 26px;
+  box-shadow: 0 4px 16px rgba(31, 34, 97, 0.05);
+}
+
+.top-rates-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+  padding: 0 2px;
+}
+
+.live-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #16A34A;
+  font-weight: 700;
+}
+
+.live-dot::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #16A34A;
+  display: inline-block;
+}
+
+.rates-ticker {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+  gap: 8px;
+}
+
+.ticker-chip {
+  background: #F6F7FB;
+  border: 1px solid #ECECF4;
+  border-radius: 12px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.ticker-chip:hover {
+  background: #ECEEFF;
+  border-color: var(--accent-indigo);
+  transform: translateY(-1px);
+}
+
+.ticker-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ticker-top img {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.ticker-code {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary-navy);
+}
+
+.ticker-price {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.ticker-price span {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+/* Заголовок */
+.header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.header h1 {
+  color: var(--primary-navy);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  margin-bottom: 10px;
+}
+
+.header p {
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.5;
+  max-width: 340px;
+  margin: 0 auto;
+  font-weight: 400;
+}
+
+/* Расширенная белая карточка конвертера */
+.converter-card {
+  background: var(--card-bg);
+  border-radius: 24px;
+  padding: 32px 28px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.05);
+  margin-bottom: 30px;
+}
+
+.field-label {
+  display: block;
+  font-size: 15px;
+  color: var(--text-label);
+  margin-bottom: 14px;
+  font-weight: 400;
+}
+
+.currency-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Кнопка выбора валюты с флагом */
+.currency-selector {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+  padding: 6px 10px 6px 0;
+  border-radius: 12px;
+  transition: background 0.15s ease;
+}
+
+.currency-selector:hover {
+  background: #F8F8FC;
+}
+
+.flag-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  flex-shrink: 0;
+  background-color: #eee;
+}
+
+.currency-code {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--accent-indigo);
+  letter-spacing: 0.3px;
+}
+
+.chevron-icon {
+  width: 15px;
+  height: 15px;
+  color: #6B7280;
+  transition: transform 0.2s ease;
+}
+
+/* Расширенное поле ввода суммы */
+.amount-input {
+  width: 220px;
+  height: 52px;
+  background-color: var(--input-bg);
+  border: 1.5px solid transparent;
+  border-radius: 9px;
+  padding: 0 16px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-dark);
+  text-align: right;
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.amount-input:focus {
+  border-color: var(--accent-indigo);
+  background-color: #FFFFFF;
+}
+
+.amount-input::-webkit-outer-spin-button,
+.amount-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.amount-input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Разделитель и круглая кнопка Swap */
+.divider-wrapper {
+  position: relative;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 18px 0;
+}
+
+.divider-line {
+  width: 100%;
+  height: 1px;
+  background-color: var(--divider-color);
+}
+
+.swap-btn {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--accent-indigo);
+  border: none;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(38, 39, 141, 0.25);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
+}
+
+.swap-btn:hover {
+  background-color: #1B1C6E;
+}
+
+.swap-btn.rotated {
+  transform: rotate(180deg);
+}
+
+/* Выпадающий список валют */
+.dropdown-menu {
+  position: absolute;
+  top: 60px;
+  left: 0;
+  width: 280px;
+  max-height: 260px;
+  background: #FFFFFF;
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(31, 34, 97, 0.18);
+  border: 1px solid #ECECF4;
+  z-index: 50;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.dropdown-menu.open {
+  display: flex;
+}
+
+.dropdown-search {
+  padding: 12px 14px;
+  border: none;
+  border-bottom: 1px solid #EFEFEF;
+  font-size: 14px;
+  outline: none;
+  font-family: inherit;
+}
+
+.dropdown-list {
+  overflow-y: auto;
+  max-height: 210px;
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #222;
+  transition: background 0.12s;
+}
+
+.dropdown-item:hover {
+  background: #F2F3FA;
+}
+
+.dropdown-item.active {
+  background: #E8E9F8;
+  font-weight: 600;
+  color: var(--accent-indigo);
+}
+
+.dropdown-item img {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.dropdown-item span.name {
+  font-size: 13px;
+  color: #777;
+  margin-left: auto;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 140px;
+}
+
+/* Нижний блок с курсом */
+.rate-section {
+  padding: 0 6px;
+}
+
+.rate-label {
+  font-size: 15px;
+  color: var(--text-label);
+  margin-bottom: 10px;
+}
+
+.rate-value {
+  font-size: 20px;
+  font-weight: 500;
+  color: #000000;
+  letter-spacing: 0.2px;
+}
+
+.status-note {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #A0A3BD;
+}
+
+.status-note.error {
+  color: #D93025;
+}
+
+@media (max-width: 480px) {
+  .app-screen {
+    padding: 24px 16px 30px;
+  }
+  .converter-card {
+    padding: 22px 18px;
+  }
+  .amount-input {
+    width: 145px;
+    height: 46px;
+    font-size: 18px;
+  }
+}

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Currency Converter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="app-screen">
+    <!-- Верхняя панель с курсами 7 валют к сому (KGS) -->
+    <section class="top-rates-bar" aria-label="Курсы валют к сому">
+      <div class="top-rates-header">
+        <span>Курс валют к сому (KGS)</span>
+        <span class="live-dot">LIVE</span>
+      </div>
+      <div class="rates-ticker" id="rates-ticker">
+        <!-- Карточки подгружаются через JS -->
+      </div>
+    </section>
+
+    <!-- Заголовок из макета -->
+    <header class="header">
+      <h1>Currency Converter</h1>
+      <p>Check live rates, set rate alerts, receive notifications and more.</p>
+    </header>
+
+    <!-- Карточка конвертера -->
+    <section class="converter-card">
+      <!-- Верхняя валюта (Amount) -->
+      <div>
+        <label class="field-label" for="from-amount">Amount</label>
+        <div class="currency-row">
+          <div class="currency-selector" id="from-selector">
+            <img id="from-flag" class="flag-circle" src="https://flagcdn.com/w80/sg.png" alt="SGD" />
+            <span id="from-code" class="currency-code">SGD</span>
+            <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+
+            <div class="dropdown-menu" id="from-dropdown">
+              <input type="text" class="dropdown-search" id="from-search" placeholder="Search currency..." />
+              <div class="dropdown-list" id="from-list"></div>
+            </div>
+          </div>
+
+          <input
+            type="number"
+            id="from-amount"
+            class="amount-input"
+            value="1000.00"
+            step="any"
+            min="0"
+            aria-label="Amount"
+          />
+        </div>
+      </div>
+
+      <!-- Разделитель + кнопка Swap -->
+      <div class="divider-wrapper">
+        <div class="divider-line"></div>
+        <button type="button" class="swap-btn" id="swap-btn" title="Swap currencies" aria-label="Swap currencies">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 4v16" />
+            <path d="M3 8l4-4 4 4" />
+            <path d="M17 20V4" />
+            <path d="M21 16l-4 4-4-4" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Нижняя валюта (Converted Amount) -->
+      <div>
+        <label class="field-label" for="to-amount">Converted Amount</label>
+        <div class="currency-row">
+          <div class="currency-selector" id="to-selector">
+            <img id="to-flag" class="flag-circle" src="https://flagcdn.com/w80/us.png" alt="USD" />
+            <span id="to-code" class="currency-code">USD</span>
+            <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+
+            <div class="dropdown-menu" id="to-dropdown">
+              <input type="text" class="dropdown-search" id="to-search" placeholder="Search currency..." />
+              <div class="dropdown-list" id="to-list"></div>
+            </div>
+          </div>
+
+          <input
+            type="number"
+            id="to-amount"
+            class="amount-input"
+            value="736.70"
+            step="any"
+            min="0"
+            aria-label="Converted Amount"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Индикативный обменный курс -->
+    <footer class="rate-section">
+      <div class="rate-label">Indicative Exchange Rate</div>
+      <div class="rate-value" id="exchange-rate-text">1 SGD = 0.7367 USD</div>
+      <div class="status-note" id="api-status">Loading live rates...</div>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
